@@ -2,42 +2,42 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23c9922a'/><rect x='13' y='4' width='6' height='24' fill='white'/><rect x='4' y='11' width='24' height='6' fill='white'/></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2316a34a'/><rect x='13' y='4' width='6' height='24' fill='white'/><rect x='4' y='11' width='24' height='6' fill='white'/></svg>" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SPokink — Wear Your Faith</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* ============================================================
        DESIGN SYSTEM — CSS CUSTOM PROPERTIES
     ============================================================ */
     :root {
-      --navy:        #0d1b2a;
-      --navy-mid:    #162032;
-      --navy-light:  #1e2f45;
-      --gold:        #c9922a;
-      --gold-light:  #e0ac4a;
-      --gold-pale:   #f5e6c8;
+      --navy:        #0b2218;
+      --navy-mid:    #142e22;
+      --navy-light:  #1d4230;
+      --gold:        #16a34a;
+      --gold-light:  #22c55e;
+      --gold-pale:   #dcfce7;
       --white:       #ffffff;
-      --off-white:   #f8f6f1;
-      --gray-100:    #f1ede6;
-      --gray-300:    #d0c9bc;
-      --gray-500:    #8a8070;
-      --gray-700:    #4a4438;
+      --off-white:   #f0fdf4;
+      --gray-100:    #e8f5ec;
+      --gray-300:    #b8d4c0;
+      --gray-500:    #6b8c74;
+      --gray-700:    #2d4a35;
 
-      --font-serif:  'Playfair Display', Georgia, serif;
+      --font-serif:  'Space Grotesk', system-ui, sans-serif;
       --font-sans:   'Inter', system-ui, sans-serif;
 
-      --radius-sm:   6px;
-      --radius-md:   12px;
-      --radius-lg:   20px;
-      --radius-xl:   32px;
+      --radius-sm:   4px;
+      --radius-md:   8px;
+      --radius-lg:   16px;
+      --radius-xl:   24px;
 
-      --shadow-sm:   0 2px 8px rgba(0,0,0,0.08);
-      --shadow-md:   0 8px 24px rgba(0,0,0,0.12);
-      --shadow-lg:   0 20px 48px rgba(0,0,0,0.18);
-      --shadow-gold: 0 8px 32px rgba(201,146,42,0.25);
+      --shadow-sm:   0 1px 4px rgba(0,0,0,0.05);
+      --shadow-md:   0 4px 16px rgba(0,0,0,0.08);
+      --shadow-lg:   0 12px 32px rgba(0,0,0,0.12);
+      --shadow-gold: 0 4px 20px rgba(22,163,74,0.2);
 
       --transition:  0.3s cubic-bezier(0.4,0,0.2,1);
       --transition-slow: 0.6s cubic-bezier(0.4,0,0.2,1);
@@ -132,7 +132,7 @@
     .btn-primary:hover {
       background: var(--gold-light);
       transform: translateY(-2px);
-      box-shadow: 0 12px 40px rgba(201,146,42,0.4);
+      box-shadow: 0 8px 28px rgba(22,163,74,0.35);
     }
     .btn-outline {
       background: transparent;
@@ -182,10 +182,10 @@
       transition: background var(--transition), box-shadow var(--transition);
     }
     #navbar.scrolled {
-      background: rgba(13,27,42,0.97);
+      background: rgba(11,34,24,0.97);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.2);
     }
     .nav-inner {
       display: flex;
@@ -332,9 +332,9 @@
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(ellipse at 70% 50%, rgba(201,146,42,0.12) 0%, transparent 60%),
-        radial-gradient(ellipse at 20% 80%, rgba(30,47,69,0.8) 0%, transparent 50%),
-        linear-gradient(135deg, #0d1b2a 0%, #162032 50%, #0f2035 100%);
+        radial-gradient(ellipse at 70% 50%, rgba(22,163,74,0.10) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(11,34,24,0.8) 0%, transparent 50%),
+        linear-gradient(135deg, #0b2218 0%, #142e22 50%, #0d2a1e 100%);
     }
 
     /* Geometric cross pattern overlay */
@@ -369,7 +369,7 @@
       transform: translateY(-50%);
       width: 520px;
       height: 520px;
-      background: rgba(201,146,42,0.06);
+      background: rgba(22,163,74,0.06);
       clip-path: polygon(
         42% 0%, 58% 0%, 58% 42%, 100% 42%,
         100% 58%, 58% 58%, 58% 100%, 42% 100%,
@@ -387,8 +387,8 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: rgba(201,146,42,0.15);
-      border: 1px solid rgba(201,146,42,0.3);
+      background: rgba(22,163,74,0.12);
+      border: 1px solid rgba(22,163,74,0.25);
       border-radius: 100px;
       padding: 6px 16px;
       margin-bottom: 28px;
@@ -522,8 +522,8 @@
       inset: 0;
       background: linear-gradient(
         to top,
-        rgba(13,27,42,0.92) 0%,
-        rgba(13,27,42,0.4) 50%,
+        rgba(11,34,24,0.92) 0%,
+        rgba(11,34,24,0.4) 50%,
         transparent 100%
       );
       display: flex;
@@ -748,7 +748,7 @@
        VERSE BANNER
     ============================================================ */
     #verse {
-      background: linear-gradient(135deg, #1a2f4a 0%, #0d1b2a 40%, #2a1a08 100%);
+      background: linear-gradient(135deg, #0f2d1e 0%, #0b2218 40%, #0a2016 100%);
       position: relative;
       overflow: hidden;
       padding-block: clamp(64px, 8vw, 100px);
@@ -758,7 +758,7 @@
       position: absolute;
       top: -100px; right: -100px;
       width: 400px; height: 400px;
-      background: rgba(201,146,42,0.08);
+      background: rgba(22,163,74,0.08);
       border-radius: 50%;
       pointer-events: none;
     }
@@ -767,7 +767,7 @@
       position: absolute;
       bottom: -80px; left: -80px;
       width: 300px; height: 300px;
-      background: rgba(201,146,42,0.06);
+      background: rgba(22,163,74,0.06);
       border-radius: 50%;
       pointer-events: none;
     }
@@ -986,7 +986,7 @@
       position: absolute;
       top: -50%; left: -10%;
       width: 500px; height: 500px;
-      background: radial-gradient(circle, rgba(201,146,42,0.1) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(22,163,74,0.1) 0%, transparent 70%);
       pointer-events: none;
     }
     #newsletter::after {
@@ -994,7 +994,7 @@
       position: absolute;
       bottom: -30%; right: -5%;
       width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(201,146,42,0.07) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(22,163,74,0.07) 0%, transparent 70%);
       pointer-events: none;
     }
     .newsletter-inner {
@@ -1054,7 +1054,7 @@
        FOOTER
     ============================================================ */
     footer {
-      background: #080f18;
+      background: #060f08;
       color: rgba(255,255,255,0.55);
       padding-block: 60px 32px;
     }
