@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23c9922a'/><rect x='13' y='4' width='6' height='24' fill='white'/><rect x='4' y='11' width='24' height='6' fill='white'/></svg>" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPokink — Wear Your Faith</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM — CSS CUSTOM PROPERTIES
+    ============================================================ */
+    :root {
+      --navy:        #0d1b2a;
+      --navy-mid:    #162032;
+      --navy-light:  #1e2f45;
+      --gold:        #c9922a;
+      --gold-light:  #e0ac4a;
+      --gold-pale:   #f5e6c8;
+      --white:       #ffffff;
+      --off-white:   #f8f6f1;
+      --gray-100:    #f1ede6;
+      --gray-300:    #d0c9bc;
+      --gray-500:    #8a8070;
+      --gray-700:    #4a4438;
+
+      --font-serif:  'Playfair Display', Georgia, serif;
+      --font-sans:   'Inter', system-ui, sans-serif;
+
+      --radius-sm:   6px;
+      --radius-md:   12px;
+      --radius-lg:   20px;
+      --radius-xl:   32px;
+
+      --shadow-sm:   0 2px 8px rgba(0,0,0,0.08);
+      --shadow-md:   0 8px 24px rgba(0,0,0,0.12);
+      --shadow-lg:   0 20px 48px rgba(0,0,0,0.18);
+      --shadow-gold: 0 8px 32px rgba(201,146,42,0.25);
+
+      --transition:  0.3s cubic-bezier(0.4,0,0.2,1);
+      --transition-slow: 0.6s cubic-bezier(0.4,0,0.2,1);
+
+      --nav-height:  72px;
+      --container:   1200px;
+      --gutter:      clamp(16px, 4vw, 48px);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--off-white);
+      color: var(--navy);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    ul { list-style: none; }
+
+    /* ============================================================
+       UTILITIES
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .section-label {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--navy);
+    }
+    .section-title.light { color: var(--white); }
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--gray-500);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.12);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .btn:hover::after { opacity: 1; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--white);
+      box-shadow: var(--shadow-gold);
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(201,146,42,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-2px);
+    }
+    .btn-dark {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .btn-dark:hover {
+      background: var(--navy-light);
+      transform: translateY(-2px);
+    }
+
+    /* Scroll fade-in */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+    .fade-in-delay-5 { transition-delay: 0.5s; }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(13,27,42,0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+    }
+    .nav-logo-icon {
+      width: 36px; height: 36px;
+      background: var(--gold);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-logo-text {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .nav-logo-text span { color: var(--gold-light); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.82);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .cart-btn {
+      position: relative;
+      color: var(--white);
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition);
+    }
+    .cart-btn:hover { background: rgba(255,255,255,0.1); }
+    .cart-badge {
+      position: absolute;
+      top: 2px; right: 2px;
+      width: 18px; height: 18px;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 0.65rem;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0);
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .cart-badge.show { transform: scale(1); }
+    .cart-badge.pop {
+      animation: cartPop 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes cartPop {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.5); }
+      100% { transform: scale(1); }
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition);
+    }
+    .hamburger:hover { background: rgba(255,255,255,0.1); }
+    .hamburger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      position: fixed;
+      top: var(--nav-height);
+      left: 0; right: 0;
+      background: var(--navy);
+      padding: 24px var(--gutter) 32px;
+      transform: translateY(-110%);
+      transition: transform var(--transition-slow);
+      z-index: 999;
+      border-bottom: 2px solid var(--gold);
+    }
+    .mobile-nav.open { transform: translateY(0); }
+    .mobile-nav a {
+      display: block;
+      color: rgba(255,255,255,0.85);
+      font-size: 1.1rem;
+      font-weight: 500;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: color var(--transition), padding-left var(--transition);
+    }
+    .mobile-nav a:hover { color: var(--gold-light); padding-left: 8px; }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 70% 50%, rgba(201,146,42,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(30,47,69,0.8) 0%, transparent 50%),
+        linear-gradient(135deg, #0d1b2a 0%, #162032 50%, #0f2035 100%);
+    }
+
+    /* Geometric cross pattern overlay */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 59px,
+          rgba(255,255,255,0.025) 59px,
+          rgba(255,255,255,0.025) 60px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 59px,
+          rgba(255,255,255,0.025) 59px,
+          rgba(255,255,255,0.025) 60px
+        );
+      pointer-events: none;
+    }
+
+    /* Decorative large cross */
+    #hero::after {
+      content: '';
+      position: absolute;
+      right: -60px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 520px;
+      height: 520px;
+      background: rgba(201,146,42,0.06);
+      clip-path: polygon(
+        42% 0%, 58% 0%, 58% 42%, 100% 42%,
+        100% 58%, 58% 58%, 58% 100%, 42% 100%,
+        42% 58%, 0% 58%, 0% 42%, 42% 42%
+      );
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(201,146,42,0.15);
+      border: 1px solid rgba(201,146,42,0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+    .hero-eyebrow-dot {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s ease infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.7); }
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      font-weight: 900;
+      line-height: 1.08;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+      display: block;
+    }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 520px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .hero-stat-value {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .hero-stat-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50%       { transform: scaleY(0.5); opacity: 0.3; }
+    }
+
+    /* ============================================================
+       SECTION SPACING
+    ============================================================ */
+    section { padding-block: clamp(64px, 8vw, 120px); }
+
+    /* ============================================================
+       FEATURED COLLECTIONS
+    ============================================================ */
+    #collections { background: var(--white); }
+    .collections-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .collections-header .section-desc {
+      margin-inline: auto;
+      margin-top: 16px;
+    }
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .collection-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      cursor: pointer;
+      group: true;
+    }
+    .collection-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.4,0,0.2,1);
+    }
+    .collection-card:hover img { transform: scale(1.08); }
+    .collection-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(13,27,42,0.92) 0%,
+        rgba(13,27,42,0.4) 50%,
+        transparent 100%
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px;
+      transition: var(--transition);
+    }
+    .collection-badge {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+    }
+    .collection-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+    .collection-name {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    .collection-count {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 20px;
+    }
+    .collection-explore {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transform: translateX(-4px);
+      transition: transform var(--transition);
+    }
+    .collection-card:hover .collection-explore { transform: translateX(0); }
+    .collection-explore svg { transition: transform var(--transition); }
+    .collection-card:hover .collection-explore svg { transform: translateX(4px); }
+
+    /* ============================================================
+       PRODUCT GRID
+    ============================================================ */
+    #products { background: var(--off-white); }
+    .products-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+    .products-filter {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border: 1.5px solid var(--gray-300);
+      color: var(--gray-700);
+      background: var(--white);
+      transition: var(--transition);
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+    }
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .product-img-wrap {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: var(--gray-100);
+    }
+    .product-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.06); }
+    .product-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+    .badge-new { background: var(--navy); color: var(--white); }
+    .badge-best { background: var(--gold); color: var(--white); }
+    .badge-limited { background: #7c3aed; color: var(--white); }
+    .product-wishlist {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 34px; height: 34px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      color: var(--gray-500);
+      transition: color var(--transition), transform var(--transition);
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    .product-card:hover .product-wishlist {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .product-wishlist:hover { color: #e11d48; transform: scale(1.15) !important; }
+    .product-info { padding: 18px 20px 20px; }
+    .product-category {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .product-name {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .product-stars {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+    .stars { display: flex; gap: 2px; color: var(--gold); }
+    .product-reviews { font-size: 0.78rem; color: var(--gray-500); }
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .product-price {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .product-price-old {
+      font-size: 0.85rem;
+      color: var(--gray-500);
+      text-decoration: line-through;
+      margin-left: 6px;
+      font-family: var(--font-sans);
+      font-weight: 400;
+    }
+    .add-to-cart {
+      padding: 10px 18px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .add-to-cart::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: translateX(-100%);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    .add-to-cart:hover::before { transform: translateX(0); }
+    .add-to-cart span { position: relative; z-index: 1; }
+    .add-to-cart:hover { transform: none; box-shadow: none; }
+    .add-to-cart:active { transform: scale(0.96); }
+
+    /* ============================================================
+       VERSE BANNER
+    ============================================================ */
+    #verse {
+      background: linear-gradient(135deg, #1a2f4a 0%, #0d1b2a 40%, #2a1a08 100%);
+      position: relative;
+      overflow: hidden;
+      padding-block: clamp(64px, 8vw, 100px);
+    }
+    #verse::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: rgba(201,146,42,0.08);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    #verse::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 300px; height: 300px;
+      background: rgba(201,146,42,0.06);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .verse-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 820px;
+      margin-inline: auto;
+    }
+    .verse-icon {
+      width: 52px; height: 52px;
+      margin-inline: auto;
+      margin-bottom: 28px;
+      color: var(--gold);
+      opacity: 0.8;
+    }
+    .verse-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+    .verse-quote::before { content: '\201C'; color: var(--gold); }
+    .verse-quote::after  { content: '\201D'; color: var(--gold); }
+    .verse-ref {
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    /* ============================================================
+       ABOUT / MISSION
+    ============================================================ */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 80px);
+      align-items: center;
+    }
+    .about-text .section-title { margin-bottom: 20px; }
+    .about-text .section-desc { margin-bottom: 28px; }
+    .about-values {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+    .value-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .value-icon {
+      width: 44px; height: 44px;
+      background: var(--gold-pale);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .value-text strong {
+      display: block;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+    .value-text p {
+      font-size: 0.88rem;
+      color: var(--gray-500);
+      line-height: 1.5;
+    }
+    .about-image-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 16px;
+    }
+    .about-img-main {
+      grid-column: 1 / -1;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 16/9;
+    }
+    .about-img-main img { width: 100%; height: 100%; object-fit: cover; }
+    .about-img-sub {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 1;
+    }
+    .about-img-sub img { width: 100%; height: 100%; object-fit: cover; }
+    .about-img-stat {
+      background: var(--navy);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      aspect-ratio: 1;
+    }
+    .about-img-stat-num {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .about-img-stat-label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    #testimonials { background: var(--off-white); }
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .testimonials-header .section-desc { margin-inline: auto; margin-top: 16px; }
+    .testimonials-track-wrap {
+      overflow: hidden;
+      position: relative;
+    }
+    .testimonials-track {
+      display: flex;
+      gap: 28px;
+      transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+    }
+    .testimonial-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      min-width: calc(33.333% - 19px);
+      flex-shrink: 0;
+      position: relative;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .testimonial-card.active {
+      box-shadow: var(--shadow-md);
+    }
+    .testimonial-quote-icon {
+      font-family: var(--font-serif);
+      font-size: 5rem;
+      line-height: 0.7;
+      color: var(--gold-pale);
+      margin-bottom: 16px;
+      display: block;
+    }
+    .testimonial-text {
+      font-size: 0.95rem;
+      color: var(--gray-700);
+      line-height: 1.75;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+    .testimonial-footer {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .testimonial-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold-pale);
+    }
+    .testimonial-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--navy);
+    }
+    .testimonial-location {
+      font-size: 0.78rem;
+      color: var(--gray-500);
+    }
+    .testimonial-stars { margin-bottom: 2px; display: flex; gap: 2px; color: var(--gold); }
+    .testimonials-nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 36px;
+    }
+    .t-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gray-300);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .t-dot.active { background: var(--gold); width: 24px; border-radius: 4px; }
+
+    /* ============================================================
+       NEWSLETTER
+    ============================================================ */
+    #newsletter {
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+    #newsletter::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -10%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(201,146,42,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #newsletter::after {
+      content: '';
+      position: absolute;
+      bottom: -30%; right: -5%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(201,146,42,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .newsletter-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 600px;
+      margin-inline: auto;
+    }
+    .newsletter-inner .section-title.light { margin-bottom: 14px; }
+    .newsletter-desc {
+      color: rgba(255,255,255,0.62);
+      font-size: 1rem;
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+    .newsletter-form {
+      display: flex;
+      gap: 12px;
+      max-width: 480px;
+      margin-inline: auto;
+    }
+    .newsletter-input {
+      flex: 1;
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.06);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .newsletter-input::placeholder { color: rgba(255,255,255,0.35); }
+    .newsletter-input:focus {
+      border-color: var(--gold);
+      background: rgba(255,255,255,0.1);
+    }
+    .newsletter-perks {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    .newsletter-perk {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+    }
+    .newsletter-perk svg { color: var(--gold); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: #080f18;
+      color: rgba(255,255,255,0.55);
+      padding-block: 60px 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 56px;
+    }
+    .footer-brand-desc {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      margin-top: 16px;
+      margin-bottom: 24px;
+      max-width: 280px;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 12px;
+    }
+    .social-link {
+      width: 38px; height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.5);
+      transition: var(--transition);
+    }
+    .social-link:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+    .footer-col-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .footer-links li { margin-bottom: 12px; }
+    .footer-links a {
+      font-size: 0.88rem;
+      transition: color var(--transition), padding-left var(--transition);
+      display: inline-block;
+    }
+    .footer-links a:hover { color: var(--gold-light); padding-left: 4px; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-copy { font-size: 0.82rem; }
+    .footer-legal {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-legal a {
+      font-size: 0.82rem;
+      transition: color var(--transition);
+    }
+    .footer-legal a:hover { color: var(--gold-light); }
+
+    /* ============================================================
+       TOAST NOTIFICATION
+    ============================================================ */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 22px;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--gold);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.88rem;
+      font-weight: 500;
+      z-index: 9999;
+      transform: translateX(120%);
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      max-width: 300px;
+    }
+    .toast.show { transform: translateX(0); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-image-grid { max-width: 560px; margin-inline: auto; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero::after { display: none; }
+      .testimonial-card {
+        min-width: calc(100% - 0px);
+      }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .newsletter-form { flex-direction: column; }
+      .hero-stats { gap: 24px; }
+    }
+    @media (max-width: 520px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .about-image-grid { grid-template-columns: 1fr; }
+      .about-img-main { grid-column: 1; }
+      .products-header { flex-direction: column; align-items: flex-start; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav id="navbar" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" aria-label="SPokink Home">
+        <div class="nav-logo-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="8.5" y="1" width="3" height="18" rx="1.5" fill="white"/>
+            <rect x="3" y="6" width="14" height="3" rx="1.5" fill="white"/>
+          </svg>
+        </div>
+        <span class="nav-logo-text">SP<span>okink</span></span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#products">Shop</a></li>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#newsletter">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartBtn" aria-label="Shopping cart">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-badge" id="cartBadge" aria-live="polite" aria-label="Cart items">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <ul>
+      <li><a href="#products" class="mobile-nav-link">Shop</a></li>
+      <li><a href="#collections" class="mobile-nav-link">Collections</a></li>
+      <li><a href="#about" class="mobile-nav-link">About</a></li>
+      <li><a href="#newsletter" class="mobile-nav-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <main>
+
+    <!-- ============================================================
+         HERO
+    ============================================================ -->
+    <section id="hero" aria-label="Hero section">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-eyebrow fade-in">
+            <div class="hero-eyebrow-dot" aria-hidden="true"></div>
+            <span>New Spring Collection Arriving</span>
+          </div>
+
+          <h1 class="hero-title fade-in fade-in-delay-1">
+            Wear Your
+            <em>Faith</em>
+            Boldly.
+          </h1>
+
+          <p class="hero-subtitle fade-in fade-in-delay-2">
+            Premium Christian apparel crafted with purpose. Every thread tells a story of grace,
+            hope, and the unshakeable love that defines who we are.
+          </p>
+
+          <div class="hero-ctas fade-in fade-in-delay-3">
+            <a href="#products" class="btn btn-primary">
+              Shop Now
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#about" class="btn btn-outline">Our Story</a>
+          </div>
+
+          <div class="hero-stats fade-in fade-in-delay-4">
+            <div class="hero-stat">
+              <div class="hero-stat-value">12K+</div>
+              <div class="hero-stat-label">Faithful Customers</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">98%</div>
+              <div class="hero-stat-label">5-Star Reviews</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">100%</div>
+              <div class="hero-stat-label">Purpose-Driven</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="hero-scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         COLLECTIONS
+    ============================================================ -->
+    <section id="collections" aria-labelledby="collections-title">
+      <div class="container">
+        <div class="collections-header fade-in">
+          <p class="section-label">Curated For You</p>
+          <h2 class="section-title" id="collections-title">Featured Collections</h2>
+          <p class="section-desc">
+            Discover apparel designed to inspire, encourage, and express the faith
+            that moves mountains.
+          </p>
+        </div>
+
+        <div class="collections-grid">
+          <article class="collection-card fade-in fade-in-delay-1" tabindex="0" role="button" aria-label="Explore Grace Collection">
+            <img
+              src="https://picsum.photos/seed/grace1/600/750"
+              alt="Grace Collection — flowing draped clothing in soft tones"
+              loading="lazy"
+            />
+            <div class="collection-overlay">
+              <span class="collection-badge">New</span>
+              <p class="collection-label">Spring 2026</p>
+              <h3 class="collection-name">Grace Collection</h3>
+              <p class="collection-count">24 pieces</p>
+              <span class="collection-explore">
+                Explore
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+          </article>
+
+          <article class="collection-card fade-in fade-in-delay-2" tabindex="0" role="button" aria-label="Explore Faith Essentials">
+            <img
+              src="https://picsum.photos/seed/faith2/600/750"
+              alt="Faith Essentials — everyday Christian wear basics"
+              loading="lazy"
+            />
+            <div class="collection-overlay">
+              <span class="collection-badge" style="background:#1e3a5f;">Bestseller</span>
+              <p class="collection-label">Core Line</p>
+              <h3 class="collection-name">Faith Essentials</h3>
+              <p class="collection-count">38 pieces</p>
+              <span class="collection-explore">
+                Explore
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+          </article>
+
+          <article class="collection-card fade-in fade-in-delay-3" tabindex="0" role="button" aria-label="Explore Scripture Series">
+            <img
+              src="https://picsum.photos/seed/scripture3/600/750"
+              alt="Scripture Series — bold typographic verse apparel"
+              loading="lazy"
+            />
+            <div class="collection-overlay">
+              <p class="collection-label">Limited Edition</p>
+              <h3 class="collection-name">Scripture Series</h3>
+              <p class="collection-count">16 pieces</p>
+              <span class="collection-explore">
+                Explore
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PRODUCT GRID
+    ============================================================ -->
+    <section id="products" aria-labelledby="products-title">
+      <div class="container">
+        <div class="products-header">
+          <div>
+            <p class="section-label fade-in">Shop All</p>
+            <h2 class="section-title fade-in fade-in-delay-1" id="products-title">Latest Arrivals</h2>
+          </div>
+          <div class="products-filter fade-in fade-in-delay-2" role="group" aria-label="Filter products">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="tees">Tees</button>
+            <button class="filter-btn" data-filter="hoodies">Hoodies</button>
+            <button class="filter-btn" data-filter="accessories">Accessories</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid" aria-label="Product listings">
+
+          <!-- Product 1 -->
+          <article class="product-card fade-in" data-category="tees">
+            <div class="product-img-wrap">
+              <img src="https://picsum.photos/seed/prod1/400/400" alt="Faith Over Fear Premium Tee" loading="lazy"/>
+              <span class="product-badge badge-new">New</span>
+              <button class="product-wishlist" aria-label="Add Faith Over Fear Tee to wishlist">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Tees</p>
+              <h3 class="product-name">Faith Over Fear Premium Tee</h3>
+              <div class="product-stars">
+                <div class="stars" aria-label="5 out of 5 stars">
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <span class="product-reviews">(142)</span>
+              </div>
+              <div class="product-footer">
+                <div>
+                  <span class="product-price">$34.99</span>
+                </div>
+                <button class="add-to-cart" data-product="Faith Over Fear Tee" aria-label="Add Faith Over Fear Premium Tee to cart">
+                  <span>Add to Cart</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2 -->
+          <article class="product-card fade-in fade-in-delay-1" data-category="hoodies">
+            <div class="product-img-wrap">
+              <img src="https://picsum.photos/seed/prod2/400/400" alt="Blessed and Highly Favored Hoodie" loading="lazy"/>
+              <span class="product-badge badge-best">Best Seller</span>
+              <button class="product-wishlist" aria-label="Add Blessed Hoodie to wishlist">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Hoodies</p>
+              <h3 class="product-name">Blessed &amp; Highly Favored Hoodie</h3>
+              <div class="product-stars">
+                <div class="stars" aria-label="5 out of 5 stars">
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <span class="product-reviews">(289)</span>
+              </div>
+              <div class="product-footer">
+                <div>
+                  <span class="product-price">$64.99</span>
+                  <span class="product-price-old">$79.99</span>
+                </div>
+                <button class="add-to-cart" data-product="Blessed Hoodie" aria-label="Add Blessed and Highly Favored Hoodie to cart">
+                  <span>Add to Cart</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 3 -->
+          <article class="product-card fade-in fade-in-delay-2" data-category="tees">
+            <div class="product-img-wrap">
+              <img src="https://picsum.photos/seed/prod3/400/400" alt="Psalm 23 Graphic Tee" loading="lazy"/>
+              <span class="product-badge badge-limited">Limited</span>
+              <button class="product-wishlist" aria-label="Add Psalm 23 Tee to wishlist">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Tees</p>
+              <h3 class="product-name">Psalm 23 Graphic Tee</h3>
+              <div class="product-stars">
+                <div class="stars" aria-label="4 out of 5 stars">
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <span class="product-reviews">(76)</span>
+              </div>
+              <div class="product-footer">
+                <div>
+                  <span class="product-price">$38.99</span>
+                </div>
+                <button class="add-to-cart" data-product="Psalm 23 Tee" aria-label="Add Psalm 23 Graphic Tee to cart">
+                  <span>Add to Cart</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 4 -->
+          <article class="product-card fade-in fade-in-delay-3" data-category="accessories">
+            <div class="product-img-wrap">
+              <img src="https://picsum.photos/seed/prod4/400/400" alt="His Grace Cap" loading="lazy"/>
+              <span class="product-badge badge-new">New</span>
+              <button class="product-wishlist" aria-label="Add His Grace Cap to wishlist">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Accessories</p>
+              <h3 class="product-name">His Grace Structured Cap</h3>
+              <div class="product-stars">
+                <div class="stars" aria-label="5 out of 5 stars">
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <span class="product-reviews">(54)</span>
+              </div>
+              <div class="product-footer">
+                <div>
+                  <span class="product-price">$28.99</span>
+                </div>
+                <button class="add-to-cart" data-product="His Grace Cap" aria-label="Add His Grace Cap to cart">
+                  <span>Add to Cart</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 5 -->
+          <article class="product-card fade-in fade-in-delay-4" data-category="hoodies">
+            <div class="product-img-wrap">
+              <img src="https://picsum.photos/seed/prod5/400/400" alt="Warrior of Light Hoodie" loading="lazy"/>
+              <span class="product-badge badge-best">Best Seller</span>
+              <button class="product-wishlist" aria-label="Add Warrior of Light Hoodie to wishlist">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Hoodies</p>
+              <h3 class="product-name">Warrior of Light Hoodie</h3>
+              <div class="product-stars">
+                <div class="stars" aria-label="5 out of 5 stars">
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <span class="product-reviews">(198)</span>
+              </div>
+              <div class="product-footer">
+                <div>
+                  <span class="product-price">$69.99</span>
+                  <span class="product-price-old">$89.99</span>
+                </div>
+                <button class="add-to-cart" data-product="Warrior Hoodie" aria-label="Add Warrior of Light Hoodie to cart">
+                  <span>Add to Cart</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 6 -->
+          <article class="product-card fade-in fade-in-delay-5" data-category="tees">
+            <div class="product-img-wrap">
+              <img src="https://picsum.photos/seed/prod6/400/400" alt="John 3:16 Classic Tee" loading="lazy"/>
+              <span class="product-badge badge-limited">Limited</span>
+              <button class="product-wishlist" aria-label="Add John 3:16 Tee to wishlist">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </div>
+            <div class="product-info">
+              <p class="product-category">Tees</p>
+              <h3 class="product-name">John 3:16 Classic Tee</h3>
+              <div class="product-stars">
+                <div class="stars" aria-label="5 out of 5 stars">
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <span class="product-reviews">(321)</span>
+              </div>
+              <div class="product-footer">
+                <div>
+                  <span class="product-price">$32.99</span>
+                </div>
+                <button class="add-to-cart" data-product="John 3:16 Tee" aria-label="Add John 3:16 Classic Tee to cart">
+                  <span>Add to Cart</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /products-grid -->
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VERSE BANNER
+    ============================================================ -->
+    <section id="verse" aria-label="Verse of the Day">
+      <div class="container">
+        <div class="verse-inner fade-in">
+          <svg class="verse-icon" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+            <rect x="8.5" y="4" width="6" height="44" rx="3" fill="currentColor"/>
+            <rect x="4" y="18" width="44" height="6" rx="3" fill="currentColor"/>
+          </svg>
+          <blockquote>
+            <p class="verse-quote">
+              I can do all things through Christ who strengthens me.
+            </p>
+            <footer class="verse-ref">
+              <cite>Philippians 4:13 — Verse of the Day</cite>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT / MISSION
+    ============================================================ -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text">
+            <p class="section-label fade-in">Our Story</p>
+            <h2 class="section-title fade-in fade-in-delay-1" id="about-title">
+              Faith Woven Into Every Thread
+            </h2>
+            <p class="section-desc fade-in fade-in-delay-2">
+              SPokink was born from a simple conviction — that your wardrobe can be a
+              testimony. Founded in 2021, we design premium Christian apparel that lets
+              you share your faith without saying a word.
+            </p>
+
+            <div class="about-values fade-in fade-in-delay-3">
+              <div class="value-item">
+                <div class="value-icon" aria-hidden="true">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div class="value-text">
+                  <strong>Quality Without Compromise</strong>
+                  <p>Premium fabrics, ethical manufacturing, and meticulous craftsmanship in every piece.</p>
+                </div>
+              </div>
+              <div class="value-item">
+                <div class="value-icon" aria-hidden="true">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </div>
+                <div class="value-text">
+                  <strong>Purpose-Driven Design</strong>
+                  <p>Every design is prayerfully crafted to encourage, inspire, and start conversations.</p>
+                </div>
+              </div>
+              <div class="value-item">
+                <div class="value-icon" aria-hidden="true">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                </div>
+                <div class="value-text">
+                  <strong>Community Impact</strong>
+                  <p>10% of every purchase funds Bible distribution programs in underserved communities.</p>
+                </div>
+              </div>
+            </div>
+
+            <a href="#products" class="btn btn-primary fade-in fade-in-delay-4">
+              Shop the Mission
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="about-image-grid fade-in fade-in-delay-2">
+            <div class="about-img-main">
+              <img
+                src="https://picsum.photos/seed/about1/800/450"
+                alt="Team members working on apparel designs"
+                loading="lazy"
+              />
+            </div>
+            <div class="about-img-sub">
+              <img
+                src="https://picsum.photos/seed/about2/400/400"
+                alt="Close-up of premium fabric texture"
+                loading="lazy"
+              />
+            </div>
+            <div class="about-img-stat" aria-label="5 years in business">
+              <span class="about-img-stat-num">5+</span>
+              <span class="about-img-stat-label">Years of Faith-Driven Fashion</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TESTIMONIALS
+    ============================================================ -->
+    <section id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="testimonials-header fade-in">
+          <p class="section-label">Community Love</p>
+          <h2 class="section-title" id="testimonials-title">What Our Family Says</h2>
+          <p class="section-desc">
+            Thousands of believers wearing their faith. Here's what they have to say.
+          </p>
+        </div>
+
+        <div class="testimonials-track-wrap" role="region" aria-label="Customer testimonials" aria-roledescription="carousel">
+          <div class="testimonials-track" id="testimonialsTrack">
+
+            <article class="testimonial-card active" aria-roledescription="slide">
+              <span class="testimonial-quote-icon" aria-hidden="true">"</span>
+              <p class="testimonial-text">
+                The quality is absolutely incredible. I've worn my Faith Over Fear tee to church,
+                to the gym, everywhere — and I get compliments every single time. SPokink is the
+                real deal.
+              </p>
+              <footer class="testimonial-footer">
+                <img
+                  src="https://picsum.photos/seed/avatar1/96/96"
+                  alt="Portrait of Amara Johnson"
+                  class="testimonial-avatar"
+                  loading="lazy"
+                />
+                <div>
+                  <div class="testimonial-stars" aria-label="5 stars">
+                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  </div>
+                  <p class="testimonial-name">Amara Johnson</p>
+                  <p class="testimonial-location">Atlanta, GA</p>
+                </div>
+              </footer>
+            </article>
+
+            <article class="testimonial-card" aria-roledescription="slide">
+              <span class="testimonial-quote-icon" aria-hidden="true">"</span>
+              <p class="testimonial-text">
+                Ordered the Blessed Hoodie for my son and he refuses to take it off. The
+                heavyweight fabric, the design, the fit — it's premium in every way. We're
+                a SPokink family for life!
+              </p>
+              <footer class="testimonial-footer">
+                <img
+                  src="https://picsum.photos/seed/avatar2/96/96"
+                  alt="Portrait of Marcus Williams"
+                  class="testimonial-avatar"
+                  loading="lazy"
+                />
+                <div>
+                  <div class="testimonial-stars" aria-label="5 stars">
+                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  </div>
+                  <p class="testimonial-name">Marcus Williams</p>
+                  <p class="testimonial-location">Houston, TX</p>
+                </div>
+              </footer>
+            </article>
+
+            <article class="testimonial-card" aria-roledescription="slide">
+              <span class="testimonial-quote-icon" aria-hidden="true">"</span>
+              <p class="testimonial-text">
+                I love that wearing SPokink sparks real conversations. Someone asked me
+                about my John 3:16 tee at the coffee shop and I got to share my faith.
+                That's exactly what this brand is about.
+              </p>
+              <footer class="testimonial-footer">
+                <img
+                  src="https://picsum.photos/seed/avatar3/96/96"
+                  alt="Portrait of Priya Okafor"
+                  class="testimonial-avatar"
+                  loading="lazy"
+                />
+                <div>
+                  <div class="testimonial-stars" aria-label="5 stars">
+                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  </div>
+                  <p class="testimonial-name">Priya Okafor</p>
+                  <p class="testimonial-location">Charlotte, NC</p>
+                </div>
+              </footer>
+            </article>
+
+          </div>
+        </div>
+
+        <div class="testimonials-nav" role="tablist" aria-label="Testimonial navigation">
+          <button class="t-dot active" role="tab" aria-selected="true" aria-label="Testimonial 1" data-index="0"></button>
+          <button class="t-dot" role="tab" aria-selected="false" aria-label="Testimonial 2" data-index="1"></button>
+          <button class="t-dot" role="tab" aria-selected="false" aria-label="Testimonial 3" data-index="2"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         NEWSLETTER
+    ============================================================ -->
+    <section id="newsletter" aria-labelledby="newsletter-title">
+      <div class="container">
+        <div class="newsletter-inner fade-in">
+          <p class="section-label" style="color:var(--gold-light);">Stay Connected</p>
+          <h2 class="section-title light" id="newsletter-title">
+            Join the SPokink Family
+          </h2>
+          <p class="newsletter-desc">
+            Get early access to new collections, exclusive discounts, and a daily
+            verse delivered straight to your inbox. No spam — just faith and fashion.
+          </p>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <label for="emailInput" class="sr-only">Email address</label>
+            <input
+              type="email"
+              id="emailInput"
+              class="newsletter-input"
+              placeholder="your@email.com"
+              required
+              aria-required="true"
+            />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+          <div class="newsletter-perks">
+            <div class="newsletter-perk">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Free shipping on first order
+            </div>
+            <div class="newsletter-perk">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Exclusive member discounts
+            </div>
+            <div class="newsletter-perk">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Daily verse of inspiration
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main><!-- /main -->
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand col -->
+        <div>
+          <a href="#" class="nav-logo" style="display:inline-flex; margin-bottom: 0;" aria-label="SPokink Home">
+            <div class="nav-logo-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="8.5" y="1" width="3" height="18" rx="1.5" fill="white"/>
+                <rect x="3" y="6" width="14" height="3" rx="1.5" fill="white"/>
+              </svg>
+            </div>
+            <span class="nav-logo-text" style="font-size:1.25rem;">SP<span>okink</span></span>
+          </a>
+          <p class="footer-brand-desc">
+            Premium Christian apparel designed to spark conversations, spread joy,
+            and help you wear your faith with pride every single day.
+          </p>
+          <div class="footer-socials" aria-label="Social media links">
+            <!-- Instagram -->
+            <a href="#" class="social-link" aria-label="SPokink on Instagram">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <!-- Facebook -->
+            <a href="#" class="social-link" aria-label="SPokink on Facebook">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            <!-- Twitter/X -->
+            <a href="#" class="social-link" aria-label="SPokink on X (Twitter)">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <!-- TikTok -->
+            <a href="#" class="social-link" aria-label="SPokink on TikTok">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.85a8.18 8.18 0 004.78 1.54V6.93a4.85 4.85 0 01-1.01-.24z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Shop col -->
+        <nav aria-label="Shop links">
+          <p class="footer-col-title">Shop</p>
+          <ul class="footer-links">
+            <li><a href="#products">New Arrivals</a></li>
+            <li><a href="#collections">Collections</a></li>
+            <li><a href="#products">Tees</a></li>
+            <li><a href="#products">Hoodies</a></li>
+            <li><a href="#products">Accessories</a></li>
+            <li><a href="#products">Sale</a></li>
+          </ul>
+        </nav>
+
+        <!-- Company col -->
+        <nav aria-label="Company links">
+          <p class="footer-col-title">Company</p>
+          <ul class="footer-links">
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#about">Mission</a></li>
+            <li><a href="#newsletter">Press</a></li>
+            <li><a href="#newsletter">Careers</a></li>
+            <li><a href="#newsletter">Partners</a></li>
+          </ul>
+        </nav>
+
+        <!-- Support col -->
+        <nav aria-label="Support links">
+          <p class="footer-col-title">Support</p>
+          <ul class="footer-links">
+            <li><a href="#newsletter">Contact Us</a></li>
+            <li><a href="#newsletter">Shipping Info</a></li>
+            <li><a href="#newsletter">Returns</a></li>
+            <li><a href="#newsletter">Size Guide</a></li>
+            <li><a href="#newsletter">FAQ</a></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          &copy; 2026 SPokink. All rights reserved. Crafted with faith.
+        </p>
+        <nav class="footer-legal" aria-label="Legal links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Settings</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="alert" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    'use strict';
+
+    /* ---- Navbar scroll effect ---- */
+    const navbar = document.getElementById('navbar');
+    const onScroll = () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ---- Hamburger / mobile nav ---- */
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    let mobileOpen = false;
+
+    hamburger.addEventListener('click', () => {
+      mobileOpen = !mobileOpen;
+      hamburger.classList.toggle('open', mobileOpen);
+      hamburger.setAttribute('aria-expanded', mobileOpen);
+      mobileNav.classList.toggle('open', mobileOpen);
+      mobileNav.setAttribute('aria-hidden', !mobileOpen);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileOpen = false;
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', false);
+        mobileNav.classList.remove('open');
+        mobileNav.setAttribute('aria-hidden', true);
+      });
+    });
+
+    /* ---- Cart badge ---- */
+    let cartCount = 0;
+    const cartBadge = document.getElementById('cartBadge');
+
+    function updateCart(productName) {
+      cartCount++;
+      cartBadge.textContent = cartCount;
+      cartBadge.classList.add('show');
+      cartBadge.classList.remove('pop');
+      void cartBadge.offsetWidth; // reflow
+      cartBadge.classList.add('pop');
+      showToast('Added to cart: ' + productName);
+    }
+
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.product || 'Item';
+        updateCart(name);
+      });
+    });
+
+    /* ---- Toast ---- */
+    let toastTimer;
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      clearTimeout(toastTimer);
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+    }
+
+    /* ---- Scroll fade-in (Intersection Observer) ---- */
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    /* ---- Product filter buttons ---- */
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const productCards = document.querySelectorAll('#productsGrid .product-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        productCards.forEach(card => {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.style.display = show ? '' : 'none';
+        });
+      });
+    });
+
+    /* ---- Testimonials carousel ---- */
+    const track = document.getElementById('testimonialsTrack');
+    const cards = track.querySelectorAll('.testimonial-card');
+    const dots = document.querySelectorAll('.t-dot');
+    let currentSlide = 0;
+    let autoSlideTimer;
+
+    function getVisibleCount() {
+      return window.innerWidth <= 768 ? 1 : 3;
+    }
+
+    function goToSlide(idx) {
+      const visible = getVisibleCount();
+      const maxIndex = Math.max(0, cards.length - visible);
+      currentSlide = Math.min(Math.max(idx, 0), maxIndex);
+
+      // On desktop all 3 show; only animate on mobile
+      if (visible === 1) {
+        const cardWidth = track.parentElement.offsetWidth + 28;
+        track.style.transform = `translateX(-${currentSlide * cardWidth}px)`;
+      } else {
+        track.style.transform = 'translateX(0)';
+      }
+
+      cards.forEach((c, i) => c.classList.toggle('active', i === currentSlide));
+      dots.forEach((d, i) => {
+        d.classList.toggle('active', i === currentSlide);
+        d.setAttribute('aria-selected', i === currentSlide);
+      });
+    }
+
+    function nextSlide() {
+      goToSlide((currentSlide + 1) % cards.length);
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        clearInterval(autoSlideTimer);
+        goToSlide(parseInt(dot.dataset.index, 10));
+        startAuto();
+      });
+    });
+
+    function startAuto() {
+      autoSlideTimer = setInterval(nextSlide, 4500);
+    }
+
+    goToSlide(0);
+    startAuto();
+
+    // Pause on hover
+    track.addEventListener('mouseenter', () => clearInterval(autoSlideTimer));
+    track.addEventListener('mouseleave', startAuto);
+
+    /* ---- Newsletter form ---- */
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('emailInput');
+      if (!input.value || !input.validity.valid) {
+        input.focus();
+        return;
+      }
+      showToast('You\'re subscribed! Welcome to the family.');
+      input.value = '';
+    });
+
+    /* ---- Collection card keyboard navigation ---- */
+    document.querySelectorAll('.collection-card').forEach(card => {
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const href = document.getElementById('products');
+          if (href) href.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
